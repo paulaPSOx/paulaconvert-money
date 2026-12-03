@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="PaulaConvert: conversor de moedas com cotações online, conversão automática e interface responsiva.">
+  <meta name="theme-color" content="#090910">
+  <meta name="color-scheme" content="dark light">
+  <title>PaulaConvert | Conversor de Moedas</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="PaulaConvert - início">
+      <img class="brand-mark" src="./assets/paulaconvert-mark.svg" alt="" width="42" height="42">
+      <span class="brand-name">Paula<span>Convert</span></span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="primary-nav">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="primary-nav" id="primary-nav" aria-label="Navegação principal">
+      <a class="nav-link active" href="#inicio" aria-current="location">Início</a>
+      <a class="nav-link" href="#conversor">Conversor</a>
+      <a class="nav-link" href="#funcionalidades">Funcionalidades</a>
+      <a class="nav-link" href="#sobre">Sobre</a>
+    </nav>
+
+    <button class="theme-toggle" type="button" aria-label="Ativar tema claro" aria-pressed="false" title="Alternar tema">
+      <span class="theme-icon" aria-hidden="true">☼</span>
+      <span class="theme-switch"><span></span></span>
+    </button>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero section-shell" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> CONVERSOR DE MOEDAS</span>
+        <h1 id="hero-title">Converta moedas de forma <span>rápida e fácil.</span></h1>
+        <p class="hero-description">
+          Consulte cotações e faça conversões entre moedas em uma experiência simples,
+          intuitiva e pensada para o dia a dia.
+        </p>
+        <a class="button button-primary hero-cta" href="#conversor">
+          <span aria-hidden="true">↗</span> Converter agora
+        </a>
+        <div class="hero-note"><span class="status-dot"></span> Cotações consultadas online</div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="globe">
+          <div class="globe-grid"></div>
+          <div class="globe-shine"></div>
+        </div>
+        <span class="floating-currency currency-dollar">$</span>
+        <span class="floating-currency currency-euro">€</span>
+        <span class="floating-currency currency-pound">£</span>
+        <span class="floating-star">✦</span>
+      </div>
+    </section>
+
+    <section class="converter-section section-shell" id="conversor" aria-labelledby="converter-title">
+      <div class="section-heading">
+        <span class="eyebrow">SIMPLES. DIRETO. FUNCIONAL.</span>
+        <h2 id="converter-title">Faça sua conversão</h2>
+        <p>Escolha as moedas e digite o valor: o resultado aparece na hora.</p>
+      </div>
+
+      <div class="converter-card">
+        <div class="converter-card-heading">
+          <div class="converter-heading-icon" aria-hidden="true">⇄</div>
+          <div>
+            <h3>Conversor de moedas</h3>
+            <p>Valores de referência em moeda estrangeira</p>
+          </div>
+          <span class="live-label" id="live-label"><span></span> Conectando</span>
+        </div>
+
+        <form id="converter-form" novalidate>
+          <div class="currency-fields">
+            <label class="field-group" for="currency-from">
+              <span>Converter de</span>
+              <select id="currency-from" name="currencyFrom">
+                <option value="BRL">🇧🇷 BRL — Real brasileiro</option>
+                <option value="USD">🇺🇸 USD — Dólar americano</option>
+                <option value="EUR">🇪🇺 EUR — Euro</option>
+                <option value="GBP">🇬🇧 GBP — Libra esterlina</option>
+              </select>
+            </label>
+
+            <button class="swap-button" id="swap-currencies" type="button" aria-label="Inverter moedas" title="Inverter moedas">⇄</button>
+
+            <label class="field-group" for="currency-to">
+              <span>Converter para</span>
+              <select id="currency-to" name="currencyTo">
+                <option value="USD">🇺🇸 USD — Dólar americano</option>
+                <option value="BRL">🇧🇷 BRL — Real brasileiro</option>
+                <option value="EUR">🇪🇺 EUR — Euro</option>
+                <option value="GBP">🇬🇧 GBP — Libra esterlina</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field-group amount-field" for="amount">
+            <span>Valor que deseja converter</span>
+            <div class="amount-input-wrap">
+              <span id="input-currency-symbol">R$</span>
+              <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off"
+                placeholder="Ex.: 150,00" value="100" aria-describedby="form-message">
+            </div>
+          </label>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="result-card" role="status" aria-live="polite" aria-atomic="true" aria-label="Resultado da conversão">
+          <div class="result-side">
+            <span class="result-flag" id="from-flag">🇧🇷</span>
+            <span class="result-currency-name" id="from-name">Real brasileiro</span>
+            <strong id="from-value">R$ 100,00</strong>
+          </div>
+          <div class="result-exchange" aria-hidden="true">⇄</div>
+          <div class="result-side">
+            <span class="result-flag" id="to-flag">🇺🇸</span>
+            <span class="result-currency-name" id="to-name">Dólar americano</span>
+            <strong id="to-value">US$ —</strong>
+          </div>
+        </div>
+
+        <div class="rate-footnote">
+          <span id="rate-status">Carregando cotações...</span>
+          <span>Valores de referência; não representam cotação comercial garantida.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features-section section-shell" id="funcionalidades" aria-labelledby="features-title">
+      <div class="section-heading">
+        <span class="eyebrow">FEITO PARA FACILITAR</span>
+        <h2 id="features-title">Uma experiência sem complicação</h2>
+        <p>O essencial para consultar valores de diferentes moedas.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">ϟ</div>
+          <h3>Prático e rápido</h3>
+          <p>O resultado acompanha a digitação, sem etapas desnecessárias.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">⌁</div>
+          <h3>Cotações online</h3>
+          <p>Consulta de dados por uma API externa, com aviso quando a conexão falha.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">◎</div>
+          <h3>Visual responsivo</h3>
+          <p>Layout adaptável para diferentes tamanhos de tela, do celular ao desktop.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-section section-shell" id="sobre" aria-labelledby="about-title">
+      <div class="about-orb" aria-hidden="true">PC</div>
+      <div class="about-copy">
+        <span class="eyebrow">SOBRE O PROJETO</span>
+        <h2 id="about-title">Tecnologia com foco em uma boa experiência.</h2>
+        <p>
+          O PaulaConvert é um projeto independente de front-end, criado a partir da proposta
+          de um conversor de moedas e desenvolvido com HTML, CSS e JavaScript. A aplicação
+          reúne estruturação semântica, layout responsivo, manipulação do DOM e consumo de API.
+        </p>
+        <p>
+          O objetivo é oferecer uma ferramenta simples de consulta e, ao mesmo tempo,
+          demonstrar a aplicação prática de conceitos fundamentais do desenvolvimento web.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio">
+      <img class="brand-mark" src="./assets/paulaconvert-mark.svg" alt="" width="42" height="42">
+      <span class="brand-name">Paula<span>Convert</span></span>
+    </a>
+    <p>Desenvolvido por <strong>Paula Oliveira</strong> · Projeto de portfólio</p>
+    <div class="footer-links">
+      <a href="https://github.com/paulaPSOx" target="_blank" rel="noopener noreferrer" aria-label="GitHub">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/oliveiraspaula/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn ↗</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Símbolo PaulaConvert</title>
+  <defs>
+    <linearGradient id="purple" x1="8" y1="5" x2="56" y2="59" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c084fc"/>
+      <stop offset=".52" stop-color="#9333ea"/>
+      <stop offset="1" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="14" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".95"/>
+      <stop offset="1" stop-color="#e9d5ff"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="19" fill="#171124"/>
+  <path d="M17 43.5c-3.2-3.4-4.9-7.3-4.9-11.7 0-10.1 8.2-18.3 18.3-18.3h12.1" fill="none" stroke="url(#purple)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="m39.4 7.8 8.4 5.7-8.4 5.7" fill="none" stroke="url(#purple)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M47 20.5c3.2 3.4 4.9 7.3 4.9 11.7 0 10.1-8.2 18.3-18.3 18.3H21.5" fill="none" stroke="url(#purple)" stroke-width="5.2" stroke-linecap="round"/>
+  <path d="m24.6 56.2-8.4-5.7 8.4-5.7" fill="none" stroke="url(#purple)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M26 21h9.1c6.1 0 9.4 3.1 9.4 8s-3.3 8-9.4 8H26v8.1h-6.2V21H26Zm0 5.5v5h8.8c2.3 0 3.5-.8 3.5-2.5s-1.2-2.5-3.5-2.5H26Z" fill="url(#shine)"/>
+</svg>
